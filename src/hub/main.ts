@@ -59,6 +59,13 @@ const why = h("section.lab.why#why", {},
 );
 app.append(why);
 
+/* ── New series: Scale From Zero AI ── */
+app.append(h("section.lab#ai", {}, h("div.wrap", {},
+  h("div", { style: "display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; padding:16px; border-radius:var(--r); border:1px solid var(--cache); background:color-mix(in srgb, var(--cache) 12%, var(--panel))" },
+    h("div", {}, h("span.eyebrow", {}, "New series · Thursdays from 7 Jan 2027"), h("h2", { style: "margin:4px 0" }, "Scale From Zero AI"),
+      h("p.dim", { style: "margin:0" }, "The model is the easy part. 25 episodes on everything around it: retrieval, agents, guardrails, evals and cost, ending with Ask TixRush for two million fans.")),
+    h("a.btn.primary", { href: "ai/index.html" }, "Open the AI labs →")))));
+
 /* ── The house lab (Rough.js) ── */
 const houseCanvas = <HTMLCanvasElement>h("canvas", { width: 640, height: 480, "aria-label": "Hand-drawn house being built floor by floor" });
 const floorsIn = <HTMLInputElement>h("input#floors", { type: "range", min: 2, max: 10, value: 6 });

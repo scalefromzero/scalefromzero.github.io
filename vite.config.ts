@@ -6,6 +6,9 @@ import { resolve } from "node:path";
 const episodes = readdirSync(__dirname, { withFileTypes: true })
   .filter((d) => d.isDirectory() && /^e\d\d$/.test(d.name) && existsSync(resolve(__dirname, d.name, "index.html")))
   .map((d) => d.name);
+// The AI series lives under ai/: ai/index.html is its hub, ai/aNN/index.html are the episodes.
+const aiDir = resolve(__dirname, "ai");
+const aiEpisodes = existsSync(aiDir) ? readdirSync(aiDir, { withFileTypes: true }).filter((d) => d.isDirectory() && /^a\d\d$/.test(d.name) && existsSync(resolve(aiDir, d.name, "index.html"))).map((d) => d.name) : [];
 
 export default defineConfig({
   // Relative base: the same build works at scalefromzero.github.io/ (or any sub-path), on a custom domain, or in a preview.
@@ -17,6 +20,8 @@ export default defineConfig({
       input: {
         hub: resolve(__dirname, "index.html"),
         ...Object.fromEntries(episodes.map((e) => [e, resolve(__dirname, e, "index.html")])),
+        ...(existsSync(resolve(aiDir, "index.html")) ? { aihub: resolve(aiDir, "index.html") } : {}),
+        ...Object.fromEntries(aiEpisodes.map((e) => [`ai-${e}`, resolve(aiDir, e, "index.html")])),
       },
     },
   },

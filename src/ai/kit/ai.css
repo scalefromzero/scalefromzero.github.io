@@ -1,0 +1,54 @@
+/* Scale From Zero AI: extra pieces on top of the Season 1 kit. */
+.ai-sources { margin: 0; padding-left: 18px; display: grid; gap: 10px; }
+.ai-sources li { display: grid; gap: 2px; }
+.ai-sources small { color: var(--faint); font-size: var(--step--1); }
+.ai-sources a { color: var(--dim); }
+
+.ai-nodes { display: flex; flex-wrap: wrap; gap: 8px; }
+.ai-nodes .node { flex: 1 1 110px; min-height: 52px; text-align: center; line-height: 1.25; color: var(--dim); }
+.ai-nodes .node.on { background: color-mix(in srgb, var(--accent) 22%, var(--bg2)); border-color: var(--accent); color: var(--text); }
+.ai-nodes .node.done { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); color: var(--text); }
+.ai-nodes .node.bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 18%, var(--bg2)); color: var(--text); }
+
+.ai-say { min-height: 3.2em; margin: 0; color: var(--text); }
+.ai-col { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.ai-term { height: auto; min-height: 170px; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+
+.ai-bars { display: grid; gap: 8px; }
+.ai-bar { display: grid; grid-template-columns: minmax(90px, 34%) 1fr auto; gap: 10px; align-items: center; font-size: var(--step--1); color: var(--dim); }
+.ai-bar .t { height: 14px; border-radius: 7px; background: var(--bg2); border: 1px solid var(--line); overflow: hidden; }
+.ai-bar .t i { display: block; height: 100%; width: 0; border-radius: 7px; transition: width .35s ease; }
+.ai-bar b { font: 700 var(--step--1) var(--mono); color: var(--text); min-width: 4.5em; text-align: right; }
+@media (prefers-reduced-motion: reduce) { .ai-bar .t i, .ai-nodes .node { transition: none; } }
+
+.ai-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 10px; }
+.ai-card h3 { margin: 0; font-size: var(--step-0); font-family: var(--body); font-weight: 600; }
+.ai-opts { display: grid; gap: 8px; }
+.ai-opts button { text-align: left; }
+.ai-ok { color: var(--good); }
+.ai-bad { color: var(--bad); }
+.ai-checks { display: grid; gap: 8px; }
+.ai-checks label { display: flex; gap: 8px; align-items: flex-start; color: var(--text); cursor: pointer; }
+.ai-checks input { margin-top: 4px; }
+
+.ai-chips { display: flex; flex-wrap: wrap; gap: 4px; font: 500 0.85rem/1 var(--mono); }
+.ai-chips span { padding: 6px 6px; border-radius: 6px; background: color-mix(in srgb, var(--c, var(--net)) 20%, var(--bg2)); border: 1px solid color-mix(in srgb, var(--c, var(--net)) 50%, var(--line)); white-space: pre; }
+.ai-chips span.off { opacity: .35; text-decoration: line-through; }
+.ai-chips span.pin { outline: 2px solid var(--good); }
+
+.ai-hero { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.ai-hero .big { font: 700 var(--step-3)/1.05 var(--head); }
+.ai-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 640px) { .ai-grid2 { grid-template-columns: minmax(0, 1fr); } .ai-bar { grid-template-columns: minmax(0, 1fr) auto; } .ai-bar .t { grid-column: 1 / -1; grid-row: 2; } }
+
+/* AI hub */
+.ai-acts { display: grid; gap: 22px; }
+.ai-act h3 { margin: 0 0 10px; font-family: var(--head); }
+.ai-act h3 small { color: var(--faint); font: 600 var(--step--1) var(--mono); margin-left: 8px; }
+.ai-eps { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.ai-ep { display: grid; gap: 6px; padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg2); color: var(--text); text-decoration: none; border-top: 3px solid var(--c); }
+.ai-ep:hover { border-color: var(--c); }
+.ai-ep b { font-family: var(--head); }
+.ai-ep span { color: var(--dim); font-size: var(--step--1); }
+.ai-ep small { color: var(--faint); font: 600 0.72rem/1 var(--mono); }
+.ai-banner { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 16px; border-radius: var(--r); border: 1px solid var(--cache); background: color-mix(in srgb, var(--cache) 12%, var(--panel)); }

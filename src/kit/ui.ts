@@ -21,7 +21,9 @@ export function h<K extends keyof HTMLElementTagNameMap>(sel: K | string, attrs:
 }
 
 /** Path back to the site root from the current page ("." for the hub, ".." inside /eNN/). */
-export const ROOT = /\/e\d\d(\/|\/index\.html)?$/.test(location.pathname) ? "../" : "./";
+const PATH = location.pathname;
+/** Path back to the site root from this page: / → "./", /eNN/ and /ai/ → "../", /ai/aNN/ → "../../". */
+export const ROOT = /\/ai\/a\d\d(\/|\/index\.html)?$/.test(PATH) ? "../../" : /\/(e\d\d|ai)(\/|\/index\.html)?$/.test(PATH) ? "../" : "./";
 export const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector(s) as T;
 export const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 export const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -50,11 +52,14 @@ export function sfx(name: "pop" | "hit" | "miss" | "whoosh" | "tick" | "powerdow
 }
 
 /* ── Shared chrome ── */
-export function topbar(current?: Episode) {
+/** Optional override for other series (the AI series passes its own home and links). */
+export type NavOverride = { home: string; label: string; links: [string, string][] };
+
+export function topbar(current?: Episode, nav?: NavOverride) {
   const base = current && current.id !== "e00" ? "../" : "./";
-  const home = base + "index.html";
-  const prev = current ? SEASON.find((e) => e.n === current.n - 1 && e.site) : undefined;
-  const next = current ? SEASON.find((e) => e.n === current.n + 1 && e.site) : undefined;
+  const home = nav ? nav.home : base + "index.html";
+  const prev = current && !nav ? SEASON.find((e) => e.n === current.n - 1 && e.site) : undefined;
+  const next = current && !nav ? SEASON.find((e) => e.n === current.n + 1 && e.site) : undefined;
   const soundBtn = h("button.btn", { type: "button", "aria-pressed": String(soundOn), title: "Sound effects from the video" }, soundOn ? "Sound on" : "Sound off");
   soundBtn.addEventListener("click", () => {
     soundOn = !soundOn; store.set("sound", soundOn);
@@ -64,9 +69,9 @@ export function topbar(current?: Episode) {
   const rail = h("div.progress-rail", { "aria-hidden": "true" });
   const bar = h("header.topbar", {},
     h("div.wrap", {},
-      h("a.brand", { href: home, "aria-label": "Scale From Zero, season home" }, h("img", { src: `${ROOT}img/logo.svg`, alt: "" }), h("span", { html: "Scale <b>From Zero</b>" })),
+      h("a.brand", { href: home, "aria-label": nav ? nav.label : "Scale From Zero, season home" }, h("img", { src: `${ROOT}img/logo.svg`, alt: "" }), h("span", { html: nav ? "Scale <b>From Zero</b> AI" : "Scale <b>From Zero</b>" })),
       h("nav", { "aria-label": "Episodes" },
-        current && current.id !== "e00" ? h("a.optional", { href: home + "#season" }, "All episodes") : h("a.optional", { href: "#season" }, "Episodes"),
+        ...(nav ? nav.links.map(([t, href]) => h("a.optional", { href }, t)) : [current && current.id !== "e00" ? h("a.optional", { href: home + "#season" }, "All episodes") : h("a.optional", { href: "#season" }, "Episodes")]),
         prev && prev.id !== "e00" ? h("a.optional", { href: `${base}${prev.id}/index.html` }, `← E${pad(prev.n)}`) : null,
         next ? h("a.optional", { href: `${base}${next.id}/index.html` }, `E${pad(next.n)} →`) : null,
         soundBtn,
@@ -83,12 +88,12 @@ export function topbar(current?: Episode) {
   onScroll();
 }
 
-export function footer() {
+export function footer(note?: string) {
   document.body.append(
     h("footer.footer", {},
       h("div.wrap", {},
         h("div", {}, h("b", {}, "Scale From Zero"), " · build software that scales, one floor at a time."),
-        h("div", {}, "Numbers are rounded, order-of-magnitude figures; real hardware varies. Interactive labs built with open-source libraries: three.js, GSAP, D3, Chart.js, Matter.js, PixiJS, anime.js, Motion, Rough.js."),
+        h("div", {}, note ?? "Numbers are rounded, order-of-magnitude figures; real hardware varies. Interactive labs built with open-source libraries: three.js, GSAP, D3, Chart.js, Matter.js, PixiJS, anime.js, Motion, Rough.js."),
       ),
     ),
   );

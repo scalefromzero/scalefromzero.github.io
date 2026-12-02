@@ -29,6 +29,7 @@ Interactive companion sites for **Scale From Zero**, the system design series th
 | Episode 22, Message queues | `https://scalefromzero.github.io/e22/` |
 | Episode 23, Instagram | `https://scalefromzero.github.io/e23/` |
 | Episode 24, YouTube, the season finale | `https://scalefromzero.github.io/e24/` |
+| **Scale From Zero AI** hub, A00–A24 | `https://scalefromzero.github.io/ai/` (see below) |
 
 ## Free ebook
 
@@ -108,6 +109,28 @@ From Episode 7 on, pages use `src/kit/episode.ts` (`episodePage({...})`): give i
 5. `npm run build`, check `npm run preview`, push.
 
 Vite finds every `eNN/index.html` automatically, so nothing else needs changing.
+
+## Scale From Zero AI (`/ai/`)
+
+The AI series lives in the same site, sharing the kit, theme and deploy. Its pages:
+
+| Page | URL (after deploy) |
+|---|---|
+| AI hub + Episode A00 (engine-and-car lab, five questions, act map) | `https://scalefromzero.github.io/ai/` |
+| Episodes A01–A24 | `https://scalefromzero.github.io/ai/a01/` … `/ai/a24/` |
+
+How it fits together:
+
+- `ai/index.html` loads `src/ai/hub.ts`. Every `ai/aNN/index.html` sets `<main id="app" data-ep="aNN">` and loads one shared entry, `src/ai/main.ts`, which imports `src/ai/pages/aNN.ts`.
+- `src/ai/kit/series.ts`: one entry per episode (title, blurb, act, release date, `youtube`, and `ch`, the start second of each script scene).
+- `src/ai/kit/page.ts`: `aiPage({...})` builds an episode page (hero, three labs, quiz, sources, next link) with the AI top bar.
+- `src/ai/kit/widgets.ts`: building blocks used by most labs: `stepper` (walk a trace), `toggles` (switch defences or layers, then run), `picker` (scenario cards), `sliders` (calculator with stats and bars).
+- `src/ai/sources.ts` is generated from each runbook's facts table (§2a) and printed at the bottom of every page.
+- `vite.config.ts` picks up `ai/index.html` and every `ai/aNN/index.html` automatically.
+
+Add or change an AI page: edit `src/ai/pages/aNN.ts`. Each lab gives a script scene id (`scene: "s07"`), and the chapter button shows that scene's start time.
+
+When an AI video goes public, paste its link into `youtube` in `series.ts`, and replace that episode's `ch` with the real chapter times. Until then, `ch` holds **estimates**: script words before each scene × 0.386 s (Season 1's calibration), and the page says so under the hero.
 
 ## Chapter times for unreleased episodes
 
