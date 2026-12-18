@@ -29,6 +29,7 @@ Interactive companion sites for **Scale From Zero**, the system design series th
 | Episode 22, Message queues | `https://scalefromzero.github.io/e22/` |
 | Episode 23, Instagram | `https://scalefromzero.github.io/e23/` |
 | Episode 24, YouTube, the season finale | `https://scalefromzero.github.io/e24/` |
+| Lab 1, Fix the slow database (the labs app's demand test, see below) | `https://scalefromzero.github.io/lab/` |
 | **Scale From Zero AI** hub, A00–A24 | `https://scalefromzero.github.io/ai/` (see below) |
 
 ## Free ebook
@@ -143,3 +144,12 @@ All chapter buttons (E00–E24) use the real chapter times from each episode's Y
 - Works on a phone, and respects "reduce motion".
 - Sound effects are off until the viewer turns them on.
 - No sign-up, no tracking. Only the viewer's sound setting is remembered, in their own browser.
+- One exception: `/lab/` is the demand test for the Scale From Zero Labs app. Once `POSTHOG_KEY` is set in `src/lab/config.ts`, it counts plays anonymously (a random id and the link's `?src=` tag, no personal data) and the page says so. With `WAITLIST_URL` set, it shows an optional email form.
+
+## Lab 1 (`/lab/`)
+
+A copy of `apps/prototype` from the scale-from-zero-labs repo, built by this site's own build. The simulation engine is copied into `src/lab/sim/`; keep it in step with `packages/sim` there.
+
+1. In `src/lab/config.ts`, set `POSTHOG_KEY` (a free PostHog project's API key) and `WAITLIST_URL` (for example a Formspree form that accepts the fields `email` and `src`).
+2. Link to it with a tag per place, so PostHog shows where players came from: `https://scalefromzero.github.io/lab/?src=yt-e09` in E09's description, `?src=yt-e09-pin` in its pinned comment, and so on.
+3. Events: `lab_view`, `lab_run`, `hint_shown`, `slot_toggled`, `lab_passed`, `lab_failed`, `explore_opened`, `explore_run`, `explore_broke`, `share_tapped`, `waitlist_joined`.

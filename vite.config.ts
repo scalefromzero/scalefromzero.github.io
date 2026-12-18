@@ -22,6 +22,8 @@ export default defineConfig({
         ...Object.fromEntries(episodes.map((e) => [e, resolve(__dirname, e, "index.html")])),
         ...(existsSync(resolve(aiDir, "index.html")) ? { aihub: resolve(aiDir, "index.html") } : {}),
         ...Object.fromEntries(aiEpisodes.map((e) => [`ai-${e}`, resolve(aiDir, e, "index.html")])),
+        // Lab 1 of the Scale From Zero Labs app (its demand test), at /lab/.
+        ...(existsSync(resolve(__dirname, "lab", "index.html")) ? { lab: resolve(__dirname, "lab", "index.html") } : {}),
       },
     },
   },
